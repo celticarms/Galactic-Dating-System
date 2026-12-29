@@ -143,6 +143,13 @@ export default function setup(api) {
   });
   const history = () => { page = 0; journal.open(); };
   let button, switching = false, narrowAt;
+  // Measure without the date so removing it cannot trigger a retry loop.
+  function availableSpace(bar) {
+    const resources = bar.querySelector('#res');
+    const crumbs = bar.querySelector('#crumbs');
+    return [bar.clientWidth, bar.scrollWidth, resources?.clientWidth,
+      resources?.scrollWidth, crumbs?.clientWidth].join('/');
+  }
   const panel = api.ui.panel({
     id:api.id + ':clock', title:'Galactic Dating System', width:254, every:0.25, open:get('panel') && !get('dock'),
     render() {
@@ -163,7 +170,7 @@ export default function setup(api) {
       button?.remove();
       button = null;
     }
-    if (bar && bar.clientWidth > 0 && (button || bar.clientWidth !== narrowAt)) {
+    if (bar && bar.clientWidth > 0 && (button || !narrowAt || availableSpace(bar) !== narrowAt)) {
       const d = format(campaign.time);
       if (!button) {
         button = document.createElement('button');
@@ -185,9 +192,9 @@ export default function setup(api) {
       }
       const res = bar.querySelector('#res');
       if (bar.scrollWidth > bar.clientWidth + 1 || (res && res.scrollWidth > res.clientWidth + 1)) {
-        narrowAt = bar.clientWidth;
         button.remove();
         button = null;
+        narrowAt = availableSpace(bar);
       } else narrowAt = undefined;
     }
     switching = true;

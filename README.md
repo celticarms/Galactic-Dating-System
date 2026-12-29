@@ -13,9 +13,13 @@ Your campaign seed now picks a starting date within the configured year. The sam
 
 **Existing campaigns** will show new dates for retained events. To keep January 1 as the starting date, turn off **Starting date from campaign seed** under Settings > Mods > Galactic Dating System. This changes displayed dates only. Your elapsed campaign time stays the same.
 
-After updating, allow **Run code** again and select **Reload mods**. For manual installation, extract GDS-0.1.3.zip into the Dropnauts mods folder and replace the previous local.gds folder. Use one installed copy.
+## Calendar returns to the top bar
 
-Two single-player campaigns passed on Steam build 27749666, including dated history, switching back to January 1 and quicksave/reload. The preview note inside the unchanged ZIP predates those tests. Live co-op and migration from an older version were not tested.
+When resource counters expand, GDS can switch to a movable card. It now checks for room as the counters shrink, so you no longer need to resize the window to bring the clock back. Your selected side, campaign dates and save data stay the same.
+
+After updating, allow **Run code** again and select **Reload mods**. For a manual install, extract GDS-0.1.4.zip into the Dropnauts mods folder and replace the previous local.gds folder.
+
+The fixed-width recovery test passed offline. Combined Steam testing on build 27749666 covered startup, quickload and both clock positions. Live co-op and in-game fixed-width recovery remain unverified.
 
 ![Galactic Dating System](GDS.jpg)
 
