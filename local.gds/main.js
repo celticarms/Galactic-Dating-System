@@ -1,11 +1,24 @@
 const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const pad = n => String(n).padStart(2, '0');
 
-export function stamp(seconds, get) {
+// A local integer mix spreads adjacent campaign seeds across the year.
+// Never consume the simulation random stream or change the save.
+export function startOffset(seed, year) {
+  if (!Number.isFinite(seed)) return 0;
+  let x = (seed ^ 0x474453) >>> 0;
+  x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
+  x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
+  const length = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86400000;
+  return ((x ^ (x >>> 16)) >>> 0) % length;
+}
+
+export function stamp(seconds, get, seed) {
   const pace = Number(get('pace')) || 1440;
   const minutes = Math.floor(Math.max(0, seconds) * 1440 / pace);
   const days = Math.floor(minutes / 1440);
-  const date = new Date(Date.UTC(Number(get('year')) || 2387, 0, 1 + days));
+  const epoch = Number(get('year')) || 2387;
+  const offset = get('seeded') ? startOffset(seed, epoch) : 0;
+  const date = new Date(Date.UTC(epoch, 0, 1 + days + offset));
   const year = date.getUTCFullYear(), month = date.getUTCMonth(), day = pad(date.getUTCDate());
   const short = day + ' ' + months[month];
   const label = get('format') === 'iso' ? [year, pad(month + 1), day].join('-') : short + ' ' + year;
@@ -103,7 +116,7 @@ export function vanilla(root, format) {
 
 export default function setup(api) {
   const get = api.settings.get;
-  const format = t => stamp(t, get);
+  const format = t => stamp(t, get, campaign?.seed);
   let campaign, page = 0, timer;
   function adopt(c) {
     if (c !== campaign) page = 0;
@@ -202,4 +215,5 @@ export default function setup(api) {
     if (journal.isOpen) journal.refresh();
   });
 }
+
 

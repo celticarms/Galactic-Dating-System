@@ -7,14 +7,15 @@ Give your Dropnauts campaign a calendar. Click the date beside the speed control
 - Set the starting year, day length and date format under Settings > Mods.
 - Try experimental date labels in History, earlier colony reports and individual planet news. Some timestamps retain their original format.
 
-## Install
+## Seed-based starting dates
 
-Download GDS-0.1.2.zip from Releases and extract the local.gds folder into the Dropnauts mods folder. Enable Galactic Dating System, allow Run code and select Reload mods. Install only one copy.
+Your campaign seed now picks a starting date within the configured year. The same seed and year always give the same date. The clock still starts at midnight and a day still lasts 24 simulation minutes by default.
 
-Existing campaigns use elapsed simulation time. The calendar does not change the simulation, local daylight or save data. In co-op, use matching mod versions, script consent and calendar settings.
+**Existing campaigns** will show new dates for retained events. To keep January 1 as the starting date, turn off **Starting date from campaign seed** under Settings > Mods > Galactic Dating System. This changes displayed dates only. Your elapsed campaign time stays the same.
 
-## Verification
+After updating, allow **Run code** again and select **Reload mods**. For manual installation, extract GDS-0.1.3.zip into the Dropnauts mods folder and replace the previous local.gds folder. Use one installed copy.
 
-The 0.1.2 player package passed single-player Steam checks on build 27749666, including both dock positions and mouse clicks at 3440 x 1440. The preview note inside the frozen package predates the Steam test. Live co-op and full-window narrow resolutions remain unverified. The top bar and experimental date labels use internal UI elements that game updates may change.
+Two single-player campaigns passed on Steam build 27749666, including dated history, switching back to January 1 and quicksave/reload. The preview note inside the unchanged ZIP predates those tests. Live co-op and migration from an older version were not tested.
 
 ![Galactic Dating System](GDS.jpg)
+
